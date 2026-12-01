@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Daftar film bioskop yang sedang tayang, bisa difilter film Indonesia dan luar negeri."
+    />
+    <title>Sedang Tayang - LayarKita</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <a href="index.html" class="logo" aria-label="LayarKita - ke Beranda">
+          <span class="logo__mark">LK</span>
+          <span class="logo__text">LayarKita</span>
+        </a>
+        <nav class="nav" aria-label="Menu utama">
+          <a class="nav__link" href="index.html">Beranda</a>
+          <a class="nav__link is-active" href="sedang-tayang.html"
+            >Sedang Tayang</a
+          >
+          <a class="nav__link" href="akan-tayang.html">Akan Tayang</a>
+          <a class="nav__link" href="cari.html">Cari Film</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section-head">
+        <h2>Sedang Tayang</h2>
+      </div>
+      <p class="note">Diurutkan dari yang terbaru rilis.</p>
+
+      <!-- ===== PENCARIAN & FILTER GENRE ===== -->
+      <div class="searchbar">
+        <input
+          type="search"
+          id="q-film"
+          placeholder="Cari judul film di halaman ini&hellip;"
+          aria-label="Cari judul film"
+        />
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter genre">
+        <button type="button" class="chip is-active" data-genre="semua">
+          Semua Genre
+        </button>
+        <button type="button" class="chip" data-genre="Aksi">Aksi</button>
+        <button type="button" class="chip" data-genre="Animasi Fantasi">
+          Animasi Fantasi
+        </button>
+        <button type="button" class="chip" data-genre="Drama Suspense">
+          Drama Suspense
+        </button>
+        <button type="button" class="chip" data-genre="Horor">Horor</button>
+        <button type="button" class="chip" data-genre="Komedi">Komedi</button>
+        <button type="button" class="chip" data-genre="Superhero">
+          Superhero
+        </button>
+      </div>
+
+      <input type="radio" name="asal" id="f-semua" class="sr" checked />
+      <input type="radio" name="asal" id="f-id" class="sr" />
+      <input type="radio" name="asal" id="f-ln" class="sr" />
+      <div class="chips">
+        <label class="chip chip--semua" for="f-semua">Semua</label>
+        <label class="chip chip--id" for="f-id">Film Indonesia</label>
+        <label class="chip chip--ln" for="f-ln">Film Luar Negeri</label>
+      </div>
+
+      <p class="result-info" id="jumlah-hasil" aria-live="polite"></p>
+
+      <!-- ===== DAFTAR FILM ===== -->
+      <div class="grid list">
+        <article
+          class="card"
+          data-asal="Luar Negeri"
+          data-judul="Wildwood"
+          data-genre="Animasi Fantasi"
+        >
+          <div class="poster" role="img" aria-label="Poster film Wildwood">
+            <div class="poster__text">
+              <strong>Wildwood</strong><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="background-image: url(&quot;images/wildwood.jpg&quot;)"
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Wildwood</h3>
+            <p class="card__meta">Animasi Fantasi &bull; 2 j 12 m</p>
+            <span class="tag">Luar Negeri</span>
+            <p class="card__syn">
+              Animasi stop motion dari Laika yang tercatat sebagai stop motion
+              terpanjang di dunia.
+            </p>
+            <a class="btn" href="detail.html#wildwood">Lihat Detail</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-asal="Luar Negeri"
+          data-judul="Clayface"
+          data-genre="Superhero"
+        >
+          <div class="poster" role="img" aria-label="Poster film Clayface">
+            <div class="poster__text">
+              <strong>Clayface</strong><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="background-image: url(&quot;images/clayface.jpg&quot;)"
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Clayface</h3>
+            <p class="card__meta">Superhero</p>
+            <span class="tag">Luar Negeri</span>
+            <p class="card__syn">
+              Film superhero baru dari semesta DC yang mengangkat karakter
+              Clayface.
+            </p>
+            <a class="btn" href="detail.html#clayface">Lihat Detail</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-asal="Indonesia"
+          data-judul="Bapak Paling Jujur"
+          data-genre="Komedi"
+        >
+          <div
+            class="poster"
+            role="img"
+            aria-label="Poster film Bapak Paling Jujur"
+          >
+            <div class="poster__text">
+              <strong>Bapak Paling Jujur</strong
+              ><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="
+                background-image: url(&quot;images/bapak-paling-jujur.jpg&quot;);
+              "
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Bapak Paling Jujur</h3>
+            <p class="card__meta">Komedi</p>
+            <span class="tag tag--id">Indonesia</span>
+            <p class="card__syn">
+              Jonas Prakoso dan Sambodo bersiap mencalonkan diri sebagai
+              gubernur dan wakil gubernur.
+            </p>
+            <a class="btn" href="detail.html#bapak-paling-jujur"
+              >Lihat Detail</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-asal="Indonesia"
+          data-judul="Aplikasi Iblis"
+          data-genre="Horor"
+        >
+          <div
+            class="poster"
+            role="img"
+            aria-label="Poster film Aplikasi Iblis"
+          >
+            <div class="poster__text">
+              <strong>Aplikasi Iblis</strong
+              ><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="
+                background-image: url(&quot;images/aplikasi-iblis.jpg&quot;);
+              "
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Aplikasi Iblis</h3>
+            <p class="card__meta">Horor</p>
+            <span class="tag tag--id">Indonesia</span>
+            <p class="card__syn">
+              Arya mencoba aplikasi misterius demi berkomunikasi dengan arwah
+              kekasihnya.
+            </p>
+            <a class="btn" href="detail.html#aplikasi-iblis">Lihat Detail</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-asal="Luar Negeri"
+          data-judul="Street Fighter"
+          data-genre="Aksi"
+        >
+          <div
+            class="poster"
+            role="img"
+            aria-label="Poster film Street Fighter"
+          >
+            <div class="poster__text">
+              <strong>Street Fighter</strong
+              ><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="
+                background-image: url(&quot;images/street-fighter.jpg&quot;);
+              "
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Street Fighter</h3>
+            <p class="card__meta">Aksi</p>
+            <span class="tag">Luar Negeri</span>
+            <p class="card__syn">
+              Adaptasi film live-action dari gim pertarungan legendaris,
+              produksi Paramount Pictures.
+            </p>
+            <a class="btn" href="detail.html#street-fighter">Lihat Detail</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-asal="Indonesia"
+          data-judul="Empat Musim Pertiwi"
+          data-genre="Drama Suspense"
+        >
+          <div
+            class="poster"
+            role="img"
+            aria-label="Poster film Empat Musim Pertiwi"
+          >
+            <div class="poster__text">
+              <strong>Empat Musim Pertiwi</strong
+              ><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="
+                background-image: url(&quot;images/empat-musim-pertiwi.jpg&quot;);
+              "
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Empat Musim Pertiwi</h3>
+            <p class="card__meta">Drama Suspense</p>
+            <span class="tag tag--id">Indonesia</span>
+            <p class="card__syn">
+              Pertiwi (Putri Marino) kembali ke kampung halaman setelah dua
+              dekade pergi.
+            </p>
+            <a class="btn" href="detail.html#empat-musim-pertiwi"
+              >Lihat Detail</a
+            >
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-asal="Luar Negeri"
+          data-judul="Digger"
+          data-genre="Aksi"
+        >
+          <div class="poster" role="img" aria-label="Poster film Digger">
+            <div class="poster__text">
+              <strong>Digger</strong><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="background-image: url(&quot;images/digger.jpg&quot;)"
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Digger</h3>
+            <p class="card__meta">Aksi</p>
+            <span class="tag">Luar Negeri</span>
+            <p class="card__syn">
+              Digger Rockwell (diperankan oleh Tom Cruise), seorang taipan
+              minyak yang arogan dan kaya raya, yang proyek pengeboran minyaknya
+              di wilayah Arktik/Greenland secara tidak sengaja memicu bencana
+              ekologis global—berupa lepasnya lapisan es raksasa yang mengancam
+              keselamatan jutaan nyawa.
+            </p>
+            <a class="btn" href="detail.html#digger">Lihat Detail</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-asal="Luar Negeri"
+          data-judul="Forgotten Island"
+          data-genre="Animasi Fantasi"
+        >
+          <div
+            class="poster"
+            role="img"
+            aria-label="Poster film Forgotten Island"
+          >
+            <div class="poster__text">
+              <strong>Forgotten Island</strong
+              ><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="
+                background-image: url(&quot;images/forgotten-island.jpg&quot;);
+              "
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Forgotten Island</h3>
+            <p class="card__meta">Animasi Fantasi</p>
+            <span class="tag">Luar Negeri</span>
+            <p class="card__syn">
+              Jo dan Raissa menemukan portal misterius menuju pulau fantasi
+              bernama Nakali.
+            </p>
+            <a class="btn" href="detail.html#forgotten-island">Lihat Detail</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-asal="Luar Negeri"
+          data-judul="The Conjuring"
+          data-genre="Horor"
+        >
+          <div class="poster" role="img" aria-label="Poster film The Conjuring">
+            <div class="poster__text">
+              <strong>The Conjuring</strong><small>Poster belum tersedia</small>
+            </div>
+            <div
+              class="poster__img"
+              style="background-image: url(&quot;images/conjuring.jpg&quot;)"
+            ></div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">The Conjuring</h3>
+            <p class="card__meta">Horor &bull; 1 j 52 m</p>
+            <span class="tag">Luar Negeri</span>
+            <p class="card__syn">
+              Keluarga Perron diteror di rumah tuanya hingga pasangan paranormal
+              Ed dan Lorraine Warren dipanggil untuk membantu.
+            </p>
+            <a class="btn" href="detail.html#conjuring">Lihat Detail</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="no-result" id="kosong" hidden>
+        <strong>Tidak ada film yang cocok</strong>
+        Coba kata kunci lain atau
+        <button type="button" class="link-reset" id="reset-filter">
+          reset semua filter</button
+        >.
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>LayarKita &copy; 2026 &mdash; Website informasi film.</p>
+    </footer>
+
+    <script>
+      (function () {
+        var input = document.getElementById("q-film");
+        var chips = Array.prototype.slice.call(
+          document.querySelectorAll(".chips .chip[data-genre]"),
+        );
+        var radios = Array.prototype.slice.call(
+          document.querySelectorAll('input[name="asal"]'),
+        );
+        var cards = Array.prototype.slice.call(
+          document.querySelectorAll(".grid.list .card"),
+        );
+        var info = document.getElementById("jumlah-hasil");
+        var kosong = document.getElementById("kosong");
+        var tombolReset = document.getElementById("reset-filter");
+        var genreAktif = "semua";
+
+        function normal(s) {
+          return (s || "")
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
+        function asalAktif() {
+          var c = document.querySelector('input[name="asal"]:checked');
+          return c ? c.id : "f-semua";
+        }
+
+        function filter() {
+          var kata = normal(input.value);
+          var asal = asalAktif();
+          var tampil = 0;
+
+          cards.forEach(function (card) {
+            var judul = normal(card.getAttribute("data-judul"));
+            var rGenre = normal(card.getAttribute("data-genre"));
+            var rAsal = card.getAttribute("data-asal");
+            var cocok = true;
+
+            if (kata && judul.indexOf(kata) === -1) cocok = false;
+            if (
+              cocok &&
+              genreAktif !== "semua" &&
+              rGenre.indexOf(normal(genreAktif)) === -1
+            )
+              cocok = false;
+            if (cocok && asal === "f-id" && rAsal !== "Indonesia")
+              cocok = false;
+            if (cocok && asal === "f-ln" && rAsal !== "Luar Negeri")
+              cocok = false;
+
+            card.style.display = cocok ? "" : "none";
+            if (cocok) tampil++;
+          });
+
+          info.textContent =
+            "Menampilkan " + tampil + " dari " + cards.length + " film";
+          kosong.hidden = tampil !== 0;
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            genreAktif = chip.getAttribute("data-genre");
+            chips.forEach(function (c) {
+              c.classList.toggle("is-active", c === chip);
+            });
+            filter();
+          });
+        });
+
+        input.addEventListener("input", filter);
+        radios.forEach(function (r) {
+          r.addEventListener("change", filter);
+        });
+
+        tombolReset.addEventListener("click", function () {
+          input.value = "";
+          genreAktif = "semua";
+          chips.forEach(function (c) {
+            c.classList.toggle(
+              "is-active",
+              c.getAttribute("data-genre") === "semua",
+            );
+          });
+          var semua = document.getElementById("f-semua");
+          if (semua) semua.checked = true;
+          filter();
+        });
+
+        filter();
+      })();
+    </script>
+
+    <script src="app.js"></script>
+  </body>
+</html>

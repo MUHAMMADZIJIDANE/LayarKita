@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="LayarKita - informasi film bioskop Indonesia dan luar negeri yang sedang tayang serta akan tayang."
+    />
+    <title>Beranda - LayarKita</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <a href="index.html" class="logo" aria-label="LayarKita - ke Beranda">
+          <span class="logo__mark">LK</span>
+          <span class="logo__text">LayarKita</span>
+        </a>
+        <nav class="nav" aria-label="Menu utama">
+          <a class="nav__link is-active" href="index.html">Beranda</a>
+          <a class="nav__link" href="sedang-tayang.html">Sedang Tayang</a>
+          <a class="nav__link" href="akan-tayang.html">Akan Tayang</a>
+          <a class="nav__link" href="cari.html">Cari Film</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section
+        class="hero"
+        style="background-image: url(&quot;images/digger-banner.jpg&quot;)"
+      >
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="images/digger-banner.jpg"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <source src="videos/digger_trailer.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__body">
+          <p class="hero__tag">Sedang Tayang</p>
+          <h1 class="hero__title">Digger</h1>
+          <p class="hero__desc">
+            Digger mengisahkan seorang miliarder pengusaha minyak yang
+            menyebabkan bencana lingkungan berskala global akibat ambisinya
+            sendiri. Ia berusaha tampil sebagai pahlawan untuk menyelamatkan
+            dunia, sambil menghadapi kekacauan dan konsekuensi dari tindakannya.
+          </p>
+          <a class="btn" href="detail.html#digger">Lihat Detail</a>
+          <a class="btn btn--ghost" href="sedang-tayang.html">Semua Film</a>
+        </div>
+        <button
+          class="hero__sound"
+          type="button"
+          hidden
+          aria-pressed="false"
+          aria-label="Aktifkan suara trailer"
+        >
+          <svg
+            class="ic-off"
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          <svg
+            class="ic-on"
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+          </svg>
+          <svg
+            class="ic-play"
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span>Suara</span>
+        </button>
+      </section>
+
+      <section class="home-section">
+        <div class="section-head">
+          <h2>Sedang Tayang</h2>
+          <a class="link-btn" href="sedang-tayang.html">Lihat semua</a>
+        </div>
+        <div class="grid list">
+          <article class="card" data-asal="Luar Negeri">
+            <div class="poster" role="img" aria-label="Poster film Wildwood">
+              <div class="poster__text">
+                <strong>Wildwood</strong><small>Poster belum tersedia</small>
+              </div>
+              <div
+                class="poster__img"
+                style="background-image: url(&quot;images/wildwood.jpg&quot;)"
+              ></div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Wildwood</h3>
+              <p class="card__meta">Animasi Fantasi &bull; 2 j 12 m</p>
+              <span class="tag">Luar Negeri</span>
+              <p class="card__syn">
+                Animasi stop motion dari Laika yang tercatat sebagai stop motion
+                terpanjang di dunia.
+              </p>
+              <a class="btn" href="detail.html#wildwood">Lihat Detail</a>
+            </div>
+          </article>
+
+          <article class="card" data-asal="Luar Negeri">
+            <div class="poster" role="img" aria-label="Poster film Clayface">
+              <div class="poster__text">
+                <strong>Clayface</strong><small>Poster belum tersedia</small>
+              </div>
+              <div
+                class="poster__img"
+                style="background-image: url(&quot;images/clayface.jpg&quot;)"
+              ></div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Clayface</h3>
+              <p class="card__meta">Superhero</p>
+              <span class="tag">Luar Negeri</span>
+              <p class="card__syn">
+                Film superhero baru dari semesta DC yang mengangkat karakter
+                Clayface.
+              </p>
+              <a class="btn" href="detail.html#clayface">Lihat Detail</a>
+            </div>
+          </article>
+
+          <article class="card" data-asal="Indonesia">
+            <div
+              class="poster"
+              role="img"
+              aria-label="Poster film Bapak Paling Jujur"
+            >
+              <div class="poster__text">
+                <strong>Bapak Paling Jujur</strong
+                ><small>Poster belum tersedia</small>
+              </div>
+              <div
+                class="poster__img"
+                style="
+                  background-image: url(&quot;images/bapak-paling-jujur.jpg&quot;);
+                "
+              ></div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Bapak Paling Jujur</h3>
+              <p class="card__meta">Komedi</p>
+              <span class="tag tag--id">Indonesia</span>
+              <p class="card__syn">
+                Jonas Prakoso dan Sambodo bersiap mencalonkan diri sebagai
+                gubernur dan wakil gubernur.
+              </p>
+              <a class="btn" href="detail.html#bapak-paling-jujur"
+                >Lihat Detail</a
+              >
+            </div>
+          </article>
+
+          <article class="card" data-asal="Indonesia">
+            <div
+              class="poster"
+              role="img"
+              aria-label="Poster film Aplikasi Iblis"
+            >
+              <div class="poster__text">
+                <strong>Aplikasi Iblis</strong
+                ><small>Poster belum tersedia</small>
+              </div>
+              <div
+                class="poster__img"
+                style="
+                  background-image: url(&quot;images/aplikasi-iblis.jpg&quot;);
+                "
+              ></div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Aplikasi Iblis</h3>
+              <p class="card__meta">Horor</p>
+              <span class="tag tag--id">Indonesia</span>
+              <p class="card__syn">
+                Arya mencoba aplikasi misterius demi berkomunikasi dengan arwah
+                kekasihnya.
+              </p>
+              <a class="btn" href="detail.html#aplikasi-iblis">Lihat Detail</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-head">
+          <h2>Akan Tayang</h2>
+          <a class="link-btn" href="akan-tayang.html">Lihat semua</a>
+        </div>
+        <div class="grid list">
+          <article class="card" data-asal="Indonesia">
+            <div
+              class="poster"
+              role="img"
+              aria-label="Poster film Laut Bercerita"
+            >
+              <div class="poster__text">
+                <strong>Laut Bercerita</strong
+                ><small>Poster belum tersedia</small>
+              </div>
+              <div
+                class="poster__img"
+                style="
+                  background-image: url(&quot;images/laut-bercerita.jpg&quot;);
+                "
+              ></div>
+              <span class="badge badge--red">Segera</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Laut Bercerita</h3>
+              <p class="card__meta">Drama &bull; Rilis 29 Oktober 2026</p>
+              <span class="tag tag--id">Indonesia</span>
+              <p class="card__syn">
+                Adaptasi novel karya Leila S. Chudori, disutradarai Yosep Anggi
+                Noen.
+              </p>
+              <a class="btn" href="detail.html#laut-bercerita">Lihat Detail</a>
+            </div>
+          </article>
+
+          <article class="card" data-asal="Indonesia">
+            <div
+              class="poster"
+              role="img"
+              aria-label="Poster film The Doll Ghawiah"
+            >
+              <div class="poster__text">
+                <strong>The Doll Ghawiah</strong
+                ><small>Poster belum tersedia</small>
+              </div>
+              <div
+                class="poster__img"
+                style="
+                  background-image: url(&quot;images/the-doll-ghawiah.jpg&quot;);
+                "
+              ></div>
+              <span class="badge badge--red">Segera</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">The Doll Ghawiah</h3>
+              <p class="card__meta">Horor &bull; Rilis 29 Oktober 2026</p>
+              <span class="tag tag--id">Indonesia</span>
+              <p class="card__syn">
+                Horor arahan Guntur Soeharjanto dengan Laura Moane sebagai Nala,
+                juga hadir dalam format IMAX.
+              </p>
+              <a class="btn" href="detail.html#the-doll-ghawiah"
+                >Lihat Detail</a
+              >
+            </div>
+          </article>
+
+          <article class="card" data-asal="Luar Negeri">
+            <div class="poster" role="img" aria-label="Poster film The Intern">
+              <div class="poster__text">
+                <strong>The Intern</strong><small>Poster belum tersedia</small>
+              </div>
+              <div
+                class="poster__img"
+                style="background-image: url(&quot;images/the-intern.jpg&quot;)"
+              ></div>
+              <span class="badge badge--red">Segera</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">The Intern</h3>
+              <p class="card__meta">
+                Komedi Drama &bull; Rilis 30 Oktober 2026
+              </p>
+              <span class="tag">Luar Negeri</span>
+              <p class="card__syn">
+                Gi Ho (Choi Min Sik) memulai karier sebagai intern senior di
+                perusahaan yang dipimpin CEO muda ambisius.
+              </p>
+              <a class="btn" href="detail.html#the-intern">Lihat Detail</a>
+            </div>
+          </article>
+
+          <article class="card" data-asal="Luar Negeri">
+            <div
+              class="poster"
+              role="img"
+              aria-label="Poster film Godzilla Minus Zero"
+            >
+              <div class="poster__text">
+                <strong>Godzilla Minus Zero</strong
+                ><small>Poster belum tersedia</small>
+              </div>
+              <div
+                class="poster__img"
+                style="
+                  background-image: url(&quot;images/godzilla-minus-zero.jpg&quot;);
+                "
+              ></div>
+              <span class="badge badge--red">Segera</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Godzilla Minus Zero</h3>
+              <p class="card__meta">
+                Aksi Monster &bull; Rilis 3 November 2026
+              </p>
+              <span class="tag">Luar Negeri</span>
+              <p class="card__syn">
+                Lanjutan dari Godzilla Minus One, film monster asal Jepang.
+              </p>
+              <a class="btn" href="detail.html#godzilla-minus-zero"
+                >Lihat Detail</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>LayarKita &copy; 2026 &mdash; Website informasi film.</p>
+    </footer>
+
+    <script>
+      (function () {
+        var video = document.querySelector(".hero__video");
+        var tombol = document.querySelector(".hero__sound");
+        if (!video) return;
+
+        function perbaruiTombol() {
+          if (!tombol) return;
+          var aktif = !video.muted;
+          tombol.classList.toggle("is-on", aktif);
+          tombol.setAttribute("aria-pressed", String(aktif));
+          tombol.setAttribute(
+            "aria-label",
+            aktif ? "Matikan suara trailer" : "Aktifkan suara trailer",
+          );
+        }
+
+        video.muted = true;
+        var janji = video.play();
+        if (janji && janji.catch) {
+          janji.catch(function () {});
+        }
+
+        var aktifOtomatisBarusan = false;
+        var daftarAcara = ["pointerdown", "touchend", "keydown"];
+        function aktifkanSuaraPertama(e) {
+          daftarAcara.forEach(function (ev) {
+            document.removeEventListener(ev, aktifkanSuaraPertama);
+          });
+          if (video.paused) {
+            var p = video.play();
+            if (p && p.catch) {
+              p.catch(function () {});
+            }
+          }
+          if (!video.muted) return;
+          video.muted = false;
+          aktifOtomatisBarusan = !!(tombol && tombol.contains(e.target));
+          perbaruiTombol();
+        }
+        daftarAcara.forEach(function (e) {
+          document.addEventListener(e, aktifkanSuaraPertama);
+        });
+
+        if (!tombol) return;
+        video.addEventListener("canplay", function () {
+          tombol.hidden = false;
+          setTimeout(function () {
+            if (video.paused) {
+              tombol.classList.remove("is-on");
+              tombol.classList.add("is-paused");
+              tombol.querySelector("span").textContent = "Putar Trailer";
+            }
+          }, 1200);
+        });
+        var sumber = video.querySelector("source");
+        if (sumber)
+          sumber.addEventListener("error", function () {
+            tombol.hidden = true;
+          });
+        video.addEventListener("playing", function () {
+          tombol.classList.remove("is-paused");
+          tombol.querySelector("span").textContent = "Suara";
+          perbaruiTombol();
+        });
+        tombol.addEventListener("click", function () {
+          if (aktifOtomatisBarusan) {
+            aktifOtomatisBarusan = false;
+            return;
+          }
+          if (video.paused) {
+            var p = video.play();
+            if (p && p.catch) {
+              p.catch(function () {});
+            }
+          }
+          video.muted = !video.muted;
+          perbaruiTombol();
+        });
+      })();
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>

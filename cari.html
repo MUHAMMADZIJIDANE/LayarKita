@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Cari film di LayarKita berdasarkan judul, genre, status tayang, dan asal film."
+    />
+    <title>Cari Film - LayarKita</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <a href="index.html" class="logo" aria-label="LayarKita - ke Beranda">
+          <span class="logo__mark">LK</span>
+          <span class="logo__text">LayarKita</span>
+        </a>
+        <nav class="nav" aria-label="Menu utama">
+          <a class="nav__link" href="index.html">Beranda</a>
+          <a class="nav__link" href="sedang-tayang.html">Sedang Tayang</a>
+          <a class="nav__link" href="akan-tayang.html">Akan Tayang</a>
+          <a class="nav__link is-active" href="cari.html">Cari Film</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section-head">
+        <h2>Cari Film</h2>
+      </div>
+      <p class="note">
+        Cari berdasarkan judul atau genre, mencakup film yang
+        <strong>sedang tayang</strong> maupun <strong>akan tayang</strong>.
+        Hasil diperbarui otomatis saat mengetik.
+      </p>
+
+      <div class="searchbar">
+        <input
+          type="search"
+          id="q-cari"
+          placeholder="Cari judul film, mis. Dune atau Conjuring&hellip;"
+          aria-label="Cari judul film"
+        />
+        <select id="f-genre" aria-label="Filter genre film">
+          <option value="semua" selected>Semua Genre</option>
+          <option value="Aksi">Aksi</option>
+          <option value="Aksi Komedi">Aksi Komedi</option>
+          <option value="Aksi Monster">Aksi Monster</option>
+          <option value="Aksi Petualangan">Aksi Petualangan</option>
+          <option value="Animasi Fantasi">Animasi Fantasi</option>
+          <option value="Drama">Drama</option>
+          <option value="Drama Suspense">Drama Suspense</option>
+          <option value="Epik Fantasi">Epik Fantasi</option>
+          <option value="Fiksi Ilmiah">Fiksi Ilmiah</option>
+          <option value="Horor">Horor</option>
+          <option value="Komedi">Komedi</option>
+          <option value="Komedi Drama">Komedi Drama</option>
+          <option value="Superhero">Superhero</option>
+        </select>
+        <select id="f-status" aria-label="Filter status tayang">
+          <option value="semua" selected>Pilih</option>
+          <option value="sedang">Sedang Tayang</option>
+          <option value="akan">Akan Tayang</option>
+        </select>
+      </div>
+
+      <input type="radio" name="asal" id="f-semua" class="sr" checked />
+      <input type="radio" name="asal" id="f-id" class="sr" />
+      <input type="radio" name="asal" id="f-ln" class="sr" />
+      <div class="chips" role="group" aria-label="Filter asal film">
+        <label class="chip chip--semua" for="f-semua">Semua Asal</label>
+        <label class="chip chip--id" for="f-id">Film Indonesia</label>
+        <label class="chip chip--ln" for="f-ln">Film Luar Negeri</label>
+      </div>
+
+      <p class="result-info" id="jumlah-hasil" aria-live="polite"></p>
+
+      <div class="rows list" id="daftar-film">
+        <a
+          class="row"
+          data-asal="Indonesia"
+          data-judul="Aplikasi Iblis"
+          data-genre="Horor"
+          data-status="sedang"
+          href="detail.html#aplikasi-iblis"
+        >
+          <span class="row__title">Aplikasi Iblis</span>
+          <span class="row__meta">Horor &bull; Sedang Tayang</span>
+          <span class="tag tag--id">Indonesia</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Avengers: Doomsday"
+          data-genre="Aksi Petualangan"
+          data-status="akan"
+          href="detail.html#avengers-doomsday"
+        >
+          <span class="row__title">Avengers: Doomsday</span>
+          <span class="row__meta"
+            >Aksi Petualangan &bull; Rilis 16 Desember 2026</span
+          >
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Indonesia"
+          data-judul="Bapak Paling Jujur"
+          data-genre="Komedi"
+          data-status="sedang"
+          href="detail.html#bapak-paling-jujur"
+        >
+          <span class="row__title">Bapak Paling Jujur</span>
+          <span class="row__meta">Komedi &bull; Sedang Tayang</span>
+          <span class="tag tag--id">Indonesia</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Clayface"
+          data-genre="Superhero"
+          data-status="sedang"
+          href="detail.html#clayface"
+        >
+          <span class="row__title">Clayface</span>
+          <span class="row__meta">Superhero &bull; Sedang Tayang</span>
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="The Conjuring"
+          data-genre="Horor"
+          data-status="sedang"
+          href="detail.html#conjuring"
+        >
+          <span class="row__title">The Conjuring</span>
+          <span class="row__meta">Horor &bull; Sedang Tayang</span>
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Digger"
+          data-genre="Aksi"
+          data-status="sedang"
+          href="detail.html#digger"
+        >
+          <span class="row__title">Digger</span>
+          <span class="row__meta">Aksi &bull; Sedang Tayang</span>
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Dune: Part Three"
+          data-genre="Fiksi Ilmiah"
+          data-status="akan"
+          href="detail.html#dune-part-three"
+        >
+          <span class="row__title">Dune: Part Three</span>
+          <span class="row__meta"
+            >Fiksi Ilmiah &bull; Rilis 18 Desember 2026</span
+          >
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Indonesia"
+          data-judul="Empat Musim Pertiwi"
+          data-genre="Drama Suspense"
+          data-status="sedang"
+          href="detail.html#empat-musim-pertiwi"
+        >
+          <span class="row__title">Empat Musim Pertiwi</span>
+          <span class="row__meta">Drama Suspense &bull; Sedang Tayang</span>
+          <span class="tag tag--id">Indonesia</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Forgotten Island"
+          data-genre="Animasi Fantasi"
+          data-status="sedang"
+          href="detail.html#forgotten-island"
+        >
+          <span class="row__title">Forgotten Island</span>
+          <span class="row__meta">Animasi Fantasi &bull; Sedang Tayang</span>
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Godzilla Minus Zero"
+          data-genre="Aksi Monster"
+          data-status="akan"
+          href="detail.html#godzilla-minus-zero"
+        >
+          <span class="row__title">Godzilla Minus Zero</span>
+          <span class="row__meta"
+            >Aksi Monster &bull; Rilis 3 November 2026</span
+          >
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Indonesia"
+          data-judul="Laut Bercerita"
+          data-genre="Drama"
+          data-status="akan"
+          href="detail.html#laut-bercerita"
+        >
+          <span class="row__title">Laut Bercerita</span>
+          <span class="row__meta">Drama &bull; Rilis 29 Oktober 2026</span>
+          <span class="tag tag--id">Indonesia</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Ramayana: Part 1"
+          data-genre="Epik Fantasi"
+          data-status="akan"
+          href="detail.html#ramayana-part-1"
+        >
+          <span class="row__title">Ramayana: Part 1</span>
+          <span class="row__meta"
+            >Epik Fantasi &bull; Rilis 6 November 2026</span
+          >
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Street Fighter"
+          data-genre="Aksi"
+          data-status="sedang"
+          href="detail.html#street-fighter"
+        >
+          <span class="row__title">Street Fighter</span>
+          <span class="row__meta">Aksi &bull; Sedang Tayang</span>
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Indonesia"
+          data-judul="The Doll Ghawiah"
+          data-genre="Horor"
+          data-status="akan"
+          href="detail.html#the-doll-ghawiah"
+        >
+          <span class="row__title">The Doll Ghawiah</span>
+          <span class="row__meta">Horor &bull; Rilis 29 Oktober 2026</span>
+          <span class="tag tag--id">Indonesia</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="The Intern"
+          data-genre="Komedi Drama"
+          data-status="akan"
+          href="detail.html#the-intern"
+        >
+          <span class="row__title">The Intern</span>
+          <span class="row__meta"
+            >Komedi Drama &bull; Rilis 30 Oktober 2026</span
+          >
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Violent Night 2"
+          data-genre="Aksi Komedi"
+          data-status="akan"
+          href="detail.html#violent-night-2"
+        >
+          <span class="row__title">Violent Night 2</span>
+          <span class="row__meta"
+            >Aksi Komedi &bull; Rilis 4 Desember 2026</span
+          >
+          <span class="tag">Luar Negeri</span>
+        </a>
+
+        <a
+          class="row"
+          data-asal="Luar Negeri"
+          data-judul="Wildwood"
+          data-genre="Animasi Fantasi"
+          data-status="sedang"
+          href="detail.html#wildwood"
+        >
+          <span class="row__title">Wildwood</span>
+          <span class="row__meta">Animasi Fantasi &bull; Sedang Tayang</span>
+          <span class="tag">Luar Negeri</span>
+        </a>
+      </div>
+
+      <div class="no-result" id="kosong" hidden>
+        <strong>Tidak ada film yang cocok</strong>
+        Coba kata kunci lain atau
+        <button type="button" class="link-reset" id="reset-filter">
+          reset semua filter</button
+        >.
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        LayarKita &copy; 2026 &mdash; Website informasi film. Poster dan data
+        hanyalah contoh.
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        var input = document.getElementById("q-cari");
+        var pilihGenre = document.getElementById("f-genre");
+        var pilihStatus = document.getElementById("f-status");
+        var radios = Array.prototype.slice.call(
+          document.querySelectorAll('input[name="asal"]'),
+        );
+        var rows = Array.prototype.slice.call(
+          document.querySelectorAll("#daftar-film .row"),
+        );
+        var info = document.getElementById("jumlah-hasil");
+        var kosong = document.getElementById("kosong");
+        var tombolReset = document.getElementById("reset-filter");
+
+        function normal(s) {
+          return (s || "")
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
+        function asalAktif() {
+          var c = document.querySelector('input[name="asal"]:checked');
+          return c ? c.id : "f-semua";
+        }
+
+        function filter() {
+          var kata = normal(input.value);
+          var genre = pilihGenre.value;
+          var status = pilihStatus.value;
+          var asal = asalAktif();
+          var tampil = 0;
+
+          rows.forEach(function (row) {
+            var judul = normal(row.getAttribute("data-judul"));
+            var rGenre = normal(row.getAttribute("data-genre"));
+            var rStatus = row.getAttribute("data-status");
+            var rAsal = row.getAttribute("data-asal");
+            var cocok = true;
+
+            if (kata && judul.indexOf(kata) === -1) cocok = false;
+            if (
+              cocok &&
+              genre !== "semua" &&
+              rGenre.indexOf(normal(genre)) === -1
+            )
+              cocok = false;
+            if (cocok && status !== "semua" && rStatus !== status)
+              cocok = false;
+            if (cocok && asal === "f-id" && rAsal !== "Indonesia")
+              cocok = false;
+            if (cocok && asal === "f-ln" && rAsal !== "Luar Negeri")
+              cocok = false;
+
+            row.style.display = cocok ? "" : "none";
+            if (cocok) tampil++;
+          });
+
+          info.textContent =
+            "Menampilkan " + tampil + " dari " + rows.length + " film";
+          kosong.hidden = tampil !== 0;
+        }
+
+        function reset() {
+          input.value = "";
+          pilihGenre.value = "semua";
+          pilihStatus.value = "semua";
+          var semua = document.getElementById("f-semua");
+          if (semua) semua.checked = true;
+          filter();
+        }
+
+        input.addEventListener("input", filter);
+        pilihGenre.addEventListener("change", filter);
+        pilihStatus.addEventListener("change", filter);
+        radios.forEach(function (r) {
+          r.addEventListener("change", filter);
+        });
+        tombolReset.addEventListener("click", reset);
+
+        filter();
+      })();
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
